@@ -25,5 +25,10 @@ WorkOrbit is a modular, high-performance Human Resource Management System (HRMS)
 * **Database**: PostgreSQL (Neon Serverless)
 * **Authentication**: Edge JWT session cookies, bcrypt.js
 * **Validation**: Zod schema validation
+## 🔑 Demo Credentials
 
+| Role | Email / Login ID | Password |
+| :--- | :--- | :--- |
+| **Admin / HR** | `admin@dayflow.com`<br>`OIADUS20260001` | `Password123!` |
+| **Employee** | `john.doe@dayflow.com`<br>`OIJODO20260002` | `Password123!` |
 
