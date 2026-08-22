@@ -1,0 +1,101 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  employeeId      String           @unique
+  passwordHash    String
+  role            String           @default("EMPLOYEE") // "ADMIN" | "HR" | "EMPLOYEE"
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  profile         Profile?
+  attendance      Attendance[]
+  leaves          LeaveRequest[]
+  salaryStructure SalaryStructure?
+}
+
+model Profile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName      String
+  company       String   @default("Dayflow Corp")
+  department    String   @default("Engineering")
+  jobTitle      String   @default("Software Engineer")
+  phone         String?
+  avatarUrl     String?
+  managerName   String?
+  dateOfBirth   String?
+  address       String?
+  bankName      String?
+  accountNumber String?
+  ifscCode      String?
+  panNumber     String?
+  uanNumber     String?
+  aboutMe       String?
+  skills        String?
+  experience    String?
+  education     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Attendance {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date         String    // Format: YYYY-MM-DD
+  checkInTime  DateTime?
+  checkOutTime DateTime?
+  workHours    Float     @default(0.0)
+  extraHours   Float     @default(0.0)
+  status       String    @default("PRESENT") // "PRESENT" | "ABSENT" | "ON_LEAVE" | "HALF_DAY"
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([userId, date])
+}
+
+model LeaveRequest {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  leaveType        String   // "PAID" | "SICK" | "UNPAID"
+  startDate        String   // Format: YYYY-MM-DD
+  endDate          String   // Format: YYYY-MM-DD
+  daysCount        Int      @default(1)
+  reason           String
+  status           String   @default("PENDING") // "PENDING" | "APPROVED" | "REJECTED"
+  reviewerComments String?
+  reviewedBy       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model SalaryStructure {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  monthlyWage       Float
+  basicSalary       Float
+  hra               Float
+  standardAllowance Float    @default(4167.0)
+  performanceBonus  Float
+  lta               Float
+  fixedAllowance    Float
+  pfEmployee        Float
+  pfEmployer        Float
+  professionalTax   Float    @default(200.0)
+  netSalary         Float
+  workingDays       Int      @default(22)
+  effectiveDate     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
