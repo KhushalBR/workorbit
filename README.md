@@ -31,25 +31,25 @@ WorkOrbit is a modular, high-performance Human Resource Management System (HRMS)
 git clone https://github.com/KhushalBR/workorbit.git
 cd workorbit
 
-# 2. Install Dependencies
+# 2. Install Dependencies <br>
 npm install
 
 # 3. Configure Environment Variables
 * Create a .env file in the root directory (same level as package.json):
   DATABASE_URL="postgresql://neondb_owner:npg_eI90HDwXfBAM@ep-still-voice-axexhupg.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require"
-JWT_SECRET="8c130cdb9e32be466a7bf565f161e942752b51d9a74a9faf2b04df89d8652b70"
+  JWT_SECRET="8c130cdb9e32be466a7bf565f161e942752b51d9a74a9faf2b04df89d8652b70"
 
 # 4. Database Setup & Seeding
-* Generate Prisma Client types
+* Generate Prisma Client types<br>
 npx prisma generate
 
-* Sync schema with database
+* Sync schema with database<br>
 npx prisma db push
 
-* Populate seed demo users, attendance logs, and salary structures
+* Populate seed demo users, attendance logs, and salary structures <br>
 npx prisma db seed
 
-# 5. Start Development Server
+# 5. Start Development Server<br>
 npm run dev
 
 
