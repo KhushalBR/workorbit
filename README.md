@@ -36,9 +36,8 @@ npm install
 
 # 3. Configure Environment Variables
 * Create a .env file in the root directory (same level as package.json):
-  DATABASE_URL="postgresql://neondb_owner:npg_eI90HDwXfBAM@ep-still-voice-axexhupg.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require"
-  JWT_SECRET="8c130cdb9e32be466a7bf565f161e942752b51d9a74a9faf2b04df89d8652b70"
-
+  DATABASE_URL="postgresql://username:password@localhost:5432/workorbit"
+  JWT_SECRET="your-secure-jwt-secret-min-32-chars"
 # 4. Database Setup & Seeding
 * Generate Prisma Client types<br>
 npx prisma generate
@@ -51,6 +50,8 @@ npx prisma db seed
 
 # 5. Start Development Server<br>
 npm run dev
+
+##Open http://localhost:3000/login and try signing in
 
 
 ## 🔑 Demo Credentials
